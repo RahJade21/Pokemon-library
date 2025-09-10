@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="h-screen flex flex-col gap-8 bg-gray-100">
+
+  <header class="w-full flex items-center justify-center">
+    <h1 class="text-4xl md:text-5xl pt-10">Pokemon Library</h1>
+  </header>
+
+  <div class="w-full flex flex-col gap-4 items-center justify-center">
+    <div class="flex justify-center gap-2 w-full px-8">
+      <input type="text" id="pokemonName" placeholder="Enter Pokemon Name" class="h-10 w-full md:w-120 px-4 py-2 border rounded shadow focus:outline-none focus:ring-2 focus:ring-blue-400">
+      <button onclick="fetchData()" class="h-10 w-auto px-4 py-2 bg-blue-500 text-white rounded shadow hover:bg-blue-600">Fetch <span class="hidden md:inline">Pokemon</span></button>
+    </div>
+    
+    <div id="pokemonCard" class="hidden flex flex-col items-center border border-red-300 bg-white p-8 w-75">
+      <img id="pokemonSprite" src="" alt="pokemon sprite" class="block mb-4 w-32 h-32 object-contain">
+      <h3 id="pokemonTitle"></h3>
+      <p id="pokemonId"></p>
+      <p id="pokemonType"></p>
+      <p id="pokemonWeight"></p>
+    </div>
+  </div>
+
+  <div class="random-display w-full flex flex-col items-center mt-2">
+    <div id="pokemonGrid" class="px-8 grid sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full max-w-5xl mx-auto"></div>
+    <button id="loadMoreBtn" class="mb-12 mt-6 px-6 py-2 bg-green-500 text-white rounded shadow hover:bg-green-600">Load More</button>
+  </div>
+  
+  <script src="pokeapi.js"></script>
+
+</body>
+</html>
